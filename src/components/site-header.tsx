@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { withBase } from "@/lib/paths";
 import { DISCORD_INVITE, NAV_LINKS } from "@/lib/site-data";
+import { DiscordIcon } from "@/components/icons";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -33,11 +34,11 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="wrap flex h-16 items-center justify-between gap-4">
+    <header className={`site-header ${scrolled || open ? "is-scrolled" : ""}`}>
+      <div className="wrap flex h-16 items-center justify-between gap-4 lg:h-[72px]">
         <a
           href={onHome ? "#top" : withBase("/")}
-          className="flex min-h-[44px] items-center gap-2.5 text-[var(--text)] no-underline"
+          className="flex min-h-[44px] shrink-0 items-center gap-2.5 text-[var(--text)] no-underline"
           aria-label={onHome ? "Skully, back to top" : "Skully, home"}
         >
           <img
@@ -47,12 +48,12 @@ export function SiteHeader() {
             height={33}
             className="h-[30px] w-auto"
           />
-          <span className="font-display text-xl font-extrabold tracking-[-0.02em]">
+          <span className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.035em]">
             Skully
           </span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-9">
           {NAV_LINKS.map((link) => (
             <a key={link.href} href={sectionHref(link.href)} className="nav-link">
               {link.label}
@@ -65,8 +66,9 @@ export function SiteHeader() {
             href={DISCORD_INVITE}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-primary hidden min-h-[40px] px-4 text-sm sm:inline-flex"
+            className="btn btn-primary btn-sm hidden sm:inline-flex"
           >
+            <DiscordIcon className="h-4 w-4" />
             Join Discord
           </a>
           <button
@@ -95,11 +97,7 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile"
-          className="border-y border-[var(--line)] bg-[var(--bg-2)] lg:hidden"
-        >
+        <nav id="mobile-nav" aria-label="Mobile" className="mobile-nav border-t border-[var(--line)] lg:hidden">
           <div className="wrap py-3">
             <ul className="divide-y divide-[var(--line)]">
               {NAV_LINKS.map((link) => (
@@ -107,7 +105,7 @@ export function SiteHeader() {
                   <a
                     href={sectionHref(link.href)}
                     onClick={() => setOpen(false)}
-                    className="flex min-h-[52px] items-center font-display text-lg font-semibold text-[var(--text)] no-underline"
+                    className="flex min-h-[52px] items-center font-display text-lg font-bold tracking-[-0.01em] text-[var(--text)] no-underline"
                   >
                     {link.label}
                   </a>
@@ -121,6 +119,7 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               className="btn btn-primary mt-4 w-full"
             >
+              <DiscordIcon className="h-4 w-4" />
               Join the Discord
             </a>
           </div>

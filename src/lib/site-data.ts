@@ -5,19 +5,8 @@ export const NAV_LINKS = [
   { label: "Features", href: "#features" },
   { label: "Screenshots", href: "#screenshots" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Setup", href: "#setup" },
+  { label: "How to buy", href: "#how-to-buy" },
   { label: "FAQ", href: "#faq" },
-] as const;
-
-export const SPEC_STRIP = [
-  "Aim Assist",
-  "Mouse aim",
-  "ESP boxes",
-  "Bones",
-  "Snaplines",
-  "Lobby skins",
-  "Guest Reset",
-  "Hide Emulator",
 ] as const;
 
 export interface Tier {
@@ -61,58 +50,128 @@ export const TIERS: Tier[] = [
   },
 ];
 
-export const BUY_STEPS = [
+export type FeatureIconName = "esp" | "aim" | "skins" | "guest" | "hide" | "overlay";
+
+export interface FeatureItem {
+  id: string;
+  title: string;
+  line: string;
+  tag: string;
+  icon: FeatureIconName;
+  art?: "esp" | "aim";
+}
+
+export const FEATURES: FeatureItem[] = [
   {
-    title: "Join the Discord",
-    body: "Use the invite link on this page. Every order, key, and download lives there.",
+    id: "esp",
+    title: "ESP",
+    line: "Boxes, names, bones and snaplines.",
+    tag: "Box · Name · Bone · Snap",
+    icon: "esp",
+    art: "esp",
   },
   {
-    title: "Open a ticket",
-    body: "Tell us which tier you want: 1 Day, 1 Week, or 1 Month.",
+    id: "aimbot",
+    title: "Aimbot",
+    line: "Aim Assist and Mouse aim.",
+    tag: "Aim Assist · Mouse Aim",
+    icon: "aim",
+    art: "aim",
   },
   {
-    title: "Pick a tier and pay",
-    body: "Prices are $3, $10, or $25. Payment is handled inside the ticket.",
+    id: "lobby-skins",
+    title: "Lobby Skins",
+    line: "Any outfit and weapon skin in your lobby.",
+    tag: "Outfit · Weapon Skin",
+    icon: "skins",
   },
   {
-    title: "Get your key",
-    body: "Your SKLY key and the download link arrive in the same ticket.",
+    id: "guest-reset",
+    title: "Guest Reset",
+    line: "Fresh guest, Veteran picked, no tutorial.",
+    tag: "Fresh Guest · Veteran",
+    icon: "guest",
+  },
+  {
+    id: "hide-emulator",
+    title: "Hide Emulator",
+    line: "Clears the emulator flag on your player.",
+    tag: "Clean Player Info",
+    icon: "hide",
+  },
+  {
+    id: "dark-overlay",
+    title: "Dark Overlay",
+    line: "Clean dark menu. Press INSERT to open.",
+    tag: "Menu · Overlay",
+    icon: "overlay",
   },
 ];
 
-export interface SetupStep {
-  title: string;
-  body: string;
-  code?: string;
+export interface Shot {
+  src: string;
+  width: number;
+  height: number;
+  cap: string;
+  tag: string;
+  alt: string;
+  span: string;
 }
 
-export const SETUP_STEPS: SetupStep[] = [
+export const SHOTS: Shot[] = [
   {
-    title: "Download from your ticket",
-    body: "Your build comes from the Discord ticket. There is no public download link on this page.",
+    src: "/images/esp-skeleton.jpg",
+    width: 1200,
+    height: 693,
+    cap: "Box · Name · Skeleton",
+    tag: "ESP",
+    alt: "Skully ESP showing a corner box, player name, health bar and skeleton on a Free Fire enemy",
+    span: "lg:col-span-7",
   },
   {
-    title: "Extract the folder",
-    body: "Keep the files together so the panel can find the reader: SkullyPanel.exe, SkullyReader_v9.dll, SkullyProbe.exe, assets, and catalog.tsv.",
+    src: "/images/lobby-skin.jpg",
+    width: 1040,
+    height: 604,
+    cap: "Golden outfit",
+    tag: "Lobby",
+    alt: "Free Fire lobby character wearing a golden outfit applied by the Skully lobby skin changer",
+    span: "lg:col-span-5",
   },
   {
-    title: "Start your emulator",
-    body: "Open BlueStacks N32 or MSI App Player 1 (Nougat 32-bit) and start Free Fire. If the emulator is closed, the loader can start MSI App Player 1 for you.",
+    src: "/images/aim-assist.jpg",
+    width: 1100,
+    height: 632,
+    cap: "FOV · Target lock",
+    tag: "Aimbot",
+    alt: "Skully aimbot view in the training room with an FOV circle and target lock",
+    span: "lg:col-span-5",
   },
   {
-    title: "Run SkullyPanel.exe",
-    body: "Double-click SkullyPanel.exe. The login window opens in the center of your screen at a normal size.",
-    code: "SkullyPanel.exe",
+    src: "/images/esp-boxes.jpg",
+    width: 1024,
+    height: 576,
+    cap: "Boxes · Health bar",
+    tag: "ESP",
+    alt: "Close range Skully ESP with corner boxes, health bar and skeleton on an enemy",
+    span: "lg:col-span-7",
   },
   {
-    title: "Enter your key",
-    body: "Paste your key and press Login. The panel checks it against the license server and shows your remaining time. Invalid, expired, or other-PC keys are refused.",
-    code: "SKLY-XXXXX-XXXXX-XXXXX",
+    src: "/images/esp-skeleton-spectate.jpg",
+    width: 1044,
+    height: 602,
+    cap: "Skeleton tracking",
+    tag: "ESP",
+    alt: "Skully skeleton ESP and name tag on an enemy while spectating in Free Fire",
+    span: "lg:col-span-6",
   },
   {
-    title: "Open the menu in game",
-    body: "The reader attaches and the panel opens. Press INSERT to open or hide the menu. ESC closes it.",
-    code: "INSERT",
+    src: "/images/esp-closeup.jpg",
+    width: 1024,
+    height: 576,
+    cap: "Long range tracking",
+    tag: "ESP",
+    alt: "Skully ESP tracking an enemy across the map with skeleton lines and a name tag",
+    span: "lg:col-span-6",
   },
 ];
 
@@ -123,43 +182,35 @@ export interface FaqItem {
 
 export const FAQS: FaqItem[] = [
   {
+    question: "What is Skully?",
+    answer: "A PC panel for Free Fire with ESP, aimbot, lobby skins and more.",
+  },
+  {
+    question: "What do I get with every plan?",
+    answer: "Every Skully feature, a key delivered in Discord, and ticket support.",
+  },
+  {
     question: "How do I buy a key?",
-    answer:
-      "Join the Skully Discord, open a ticket, pick a tier, and pay in the ticket. Your key and your download link arrive in the same place.",
+    answer: "Join the Skully Discord, open a ticket, and pick 1 Day, 1 Week or 1 Month.",
   },
   {
-    question: "How long do keys last?",
-    answer:
-      "1 Day runs 24 hours, 1 Week runs 7 days, and 1 Month runs 30 days. Time starts when the key is created, not on first login. The login window shows what is left.",
+    question: "Which emulators work with Skully?",
+    answer: "BlueStacks N32 and MSI App Player 1 on Windows 10 or 11.",
   },
   {
-    question: "Which emulator does Skully support?",
-    answer:
-      "BlueStacks N32 (Nougat 32-bit) and MSI App Player 1 on Windows 10 or 11, 64-bit. Guest Reset works on Nougat32 only.",
+    question: "What does the ESP show?",
+    answer: "Boxes, player names, bones and snaplines on enemies.",
   },
   {
-    question: "What does bound to 1 PC mean?",
-    answer:
-      "The first PC that validates a key is saved as its hardware ID. A different PC gets refused when it tries to use the same key.",
+    question: "Which aim modes are included?",
+    answer: "Aim Assist and Mouse aim, with adjustable FOV and smoothing.",
   },
   {
-    question: "Will other players see my lobby skins?",
-    answer:
-      "No. The skin changer only changes how your outfit and weapon skin render on your screen. It does not add items to your account or inventory.",
+    question: "How do I open the menu?",
+    answer: "Press INSERT in game to open or hide the panel.",
   },
   {
-    question: "What does Guest Reset do?",
-    answer:
-      "It logs out, clears the current guest, and creates a fresh guest that picks Veteran so you skip the tutorial. Use it in the lobby or on the login screen, not in a match. Link your old guest to Google first if you want to keep it.",
-  },
-  {
-    question: "What happens after a Free Fire update?",
-    answer:
-      "Game updates can move memory offsets, so the panel may fail to attach until the build is updated. Check the Discord for the current status before you update or buy.",
-  },
-  {
-    question: "Is using Skully risky?",
-    answer:
-      "Yes. Any cheat can put your account at risk. Skully makes no promise that your account stays safe or unbanned. Use it on an account you can afford to lose. Sales are final, as described in the Terms of Use.",
+    question: "Where do I get my key and download?",
+    answer: "Both arrive in your Discord ticket.",
   },
 ];

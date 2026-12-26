@@ -29,7 +29,7 @@ const siteUrl =
 
 const title = "Skully | Free Fire PC Cheat: ESP, Aimbot, Lobby Skins";
 const description =
-  "Skully is a Free Fire PC cheat for BlueStacks N32 and MSI App Player 1. Aim Assist and Mouse aim, ESP boxes, names, bones and snaplines, lobby skins, and Guest Reset. Keys from $3.";
+  "Skully is a Free Fire PC panel with ESP, aimbot, lobby skins, Guest Reset and Hide Emulator. Keys from $3.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -43,14 +43,14 @@ export const metadata: Metadata = {
     title,
     description,
     type: "website",
-    images: ["/images/hero-skully-winter.jpg"],
+    images: ["/images/hero-skull.jpg"],
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#08090b",
+  themeColor: "#07080a",
 };
 
 export default function RootLayout({
