@@ -10,6 +10,7 @@ import {
   TERMS_PATH,
   TIERS,
 } from "@/lib/site-data";
+import { withBase } from "@/lib/paths";
 
 function Check() {
   return (
@@ -47,7 +48,7 @@ function TermsNote({
     >
       By buying a key you accept the{" "}
       <a
-        href={TERMS_PATH}
+        href={withBase(TERMS_PATH)}
         className={`underline underline-offset-2 ${
           paper
             ? "decoration-current hover:text-[var(--paper-ink)]"
@@ -107,7 +108,7 @@ export function LandingPage() {
             <div className="relative">
               <figure className="frame hero-frame relative">
                 <img
-                  src="/images/hero-skully-winter.jpg"
+                  src={withBase("/images/hero-skully-winter.jpg")}
                   width={1344}
                   height={756}
                   alt="Skully hooded skull artwork in a dark winter forest"
@@ -122,7 +123,7 @@ export function LandingPage() {
               </figure>
               <figure className="frame absolute -bottom-10 -left-2 hidden w-[56%] shadow-[0_18px_40px_rgba(0,0,0,0.55)] sm:block lg:-left-8">
                 <img
-                  src="/images/esp-skeleton.jpg"
+                  src={withBase("/images/esp-skeleton.jpg")}
                   width={1200}
                   height={693}
                   alt="Skully ESP showing a box, name, health bar, and skeleton on a Free Fire enemy"
@@ -190,7 +191,7 @@ export function LandingPage() {
                 </div>
                 <figure className="frame lg:col-span-7" data-reveal data-delay="1">
                   <img
-                    src="/images/aim-assist.jpg"
+                    src={withBase("/images/aim-assist.jpg")}
                     width={1100}
                     height={632}
                     alt="Aimbot view in the training room with an FOV circle and target lock"
@@ -208,7 +209,7 @@ export function LandingPage() {
                   data-reveal
                 >
                   <img
-                    src="/images/esp-skeleton.jpg"
+                    src={withBase("/images/esp-skeleton.jpg")}
                     width={1200}
                     height={693}
                     alt="Free Fire enemy with a corner box, name, HP bar, and blue skeleton lines drawn by Skully ESP"
@@ -269,7 +270,7 @@ export function LandingPage() {
                   </p>
                   <figure className="frame mt-7">
                     <img
-                      src="/images/lobby-skin.jpg"
+                      src={withBase("/images/lobby-skin.jpg")}
                       width={1040}
                       height={604}
                       alt="Free Fire lobby showing a character in a golden outfit applied by the Skully skin changer"
@@ -336,7 +337,7 @@ export function LandingPage() {
             <div className="mt-12 grid gap-4 lg:grid-cols-12">
               <figure className="frame self-start lg:col-span-7" data-reveal>
                 <img
-                  src="/images/esp-skeleton-spectate.jpg"
+                  src={withBase("/images/esp-skeleton-spectate.jpg")}
                   width={1044}
                   height={602}
                   alt="Skeleton ESP and name tag on a spectated enemy in Free Fire"
@@ -348,7 +349,7 @@ export function LandingPage() {
               </figure>
               <figure className="frame self-start lg:col-span-5" data-reveal data-delay="1">
                 <img
-                  src="/images/esp-boxes.jpg"
+                  src={withBase("/images/esp-boxes.jpg")}
                   width={1024}
                   height={576}
                   alt="Close range ESP with a corner box, health bar, and skeleton on an enemy"
@@ -360,7 +361,7 @@ export function LandingPage() {
               </figure>
               <figure className="frame self-start lg:col-span-5" data-reveal>
                 <img
-                  src="/images/esp-closeup.jpg"
+                  src={withBase("/images/esp-closeup.jpg")}
                   width={1024}
                   height={576}
                   alt="ESP tracking an enemy across the map with skeleton lines and a name tag"
@@ -372,7 +373,7 @@ export function LandingPage() {
               </figure>
               <figure className="frame self-start lg:col-span-7" data-reveal data-delay="1">
                 <img
-                  src="/images/lobby-skin.jpg"
+                  src={withBase("/images/lobby-skin.jpg")}
                   width={1040}
                   height={604}
                   alt="Free Fire lobby character wearing a golden outfit from the Skully skin changer"

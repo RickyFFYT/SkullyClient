@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { withBase } from "@/lib/paths";
 import { DISCORD_INVITE } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -118,7 +119,7 @@ export default function TermsPage() {
             </div>
 
             <div className="mt-12 flex flex-wrap gap-3 border-t border-[var(--line)] pt-8">
-              <a href="/#pricing" className="btn btn-primary">
+              <a href={withBase("/#pricing")} className="btn btn-primary">
                 Back to pricing
               </a>
               <a

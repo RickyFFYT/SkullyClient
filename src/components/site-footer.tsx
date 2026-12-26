@@ -1,23 +1,24 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { withBase } from "@/lib/paths";
 import { DISCORD_INVITE, NAV_LINKS, TERMS_PATH } from "@/lib/site-data";
 
 export function SiteFooter() {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const sectionHref = (hash: string) => (onHome ? hash : `/${hash}`);
+  const sectionHref = (hash: string) => (onHome ? hash : withBase(`/${hash}`));
 
   return (
     <footer className="border-t border-[var(--line)] py-10">
       <div className="wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <a
-          href={onHome ? "#top" : "/"}
+          href={onHome ? "#top" : withBase("/")}
           className="flex min-h-[44px] w-fit items-center gap-2.5 text-[var(--text)] no-underline"
           aria-label={onHome ? "Skully, back to top" : "Skully, home"}
         >
           <img
-            src="/brand/skully-mark-light.png"
+            src={withBase("/brand/skully-mark-light.png")}
             alt=""
             width={28}
             height={31}
@@ -34,7 +35,7 @@ export function SiteFooter() {
               {link.label}
             </a>
           ))}
-          <a href={TERMS_PATH} className="nav-link text-sm">
+          <a href={withBase(TERMS_PATH)} className="nav-link text-sm">
             Terms of Use
           </a>
         </nav>

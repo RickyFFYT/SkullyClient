@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { withBase } from "@/lib/paths";
 import { DISCORD_INVITE, NAV_LINKS } from "@/lib/site-data";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const onHome = pathname === "/";
-  const sectionHref = (hash: string) => (onHome ? hash : `/${hash}`);
+  const sectionHref = (hash: string) => (onHome ? hash : withBase(`/${hash}`));
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -35,12 +36,12 @@ export function SiteHeader() {
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="wrap flex h-16 items-center justify-between gap-4">
         <a
-          href={onHome ? "#top" : "/"}
+          href={onHome ? "#top" : withBase("/")}
           className="flex min-h-[44px] items-center gap-2.5 text-[var(--text)] no-underline"
           aria-label={onHome ? "Skully, back to top" : "Skully, home"}
         >
           <img
-            src="/brand/skully-mark-light.png"
+            src={withBase("/brand/skully-mark-light.png")}
             alt=""
             width={30}
             height={33}

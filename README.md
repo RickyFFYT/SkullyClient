@@ -106,6 +106,14 @@ cd website
 npx vercel deploy --prod
 ```
 
+## GitHub Pages
+
+This repository deploys the static export to GitHub Pages from `.github/workflows/deploy-pages.yml` on every push to `skully-site`.
+
+- Live URL: `https://rickyffyt.github.io/SkullyClient/`
+- Build settings come from the workflow: `NEXT_PUBLIC_BASE_PATH=/SkullyClient` and `NEXT_PUBLIC_SITE_URL=https://rickyffyt.github.io/SkullyClient`.
+- Root-relative links and images use `withBase()` from `src/lib/paths.ts` so they work under the `/SkullyClient` subpath.
+
 ## Panel connection
 
 The panel calls `POST https://brave-hippopotamus-363.convex.site/validate` from `gui/src/license.cpp`. Change the URL in `LicenseInit(...)` in `gui/src/main_overlay.cpp` if the deployment changes.

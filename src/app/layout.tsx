@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Syne, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
+import { withBase } from "@/lib/paths";
 import "./globals.css";
 
 const syne = Syne({
@@ -23,13 +24,8 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-  ? process.env.NEXT_PUBLIC_SITE_URL
-  : process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://rickyffyt.github.io/SkullyClient";
 
 const title = "Skully | Free Fire PC Cheat: ESP, Aimbot, Lobby Skins";
 const description =
@@ -40,8 +36,8 @@ export const metadata: Metadata = {
   title,
   description,
   icons: {
-    icon: "/favicon.png",
-    apple: "/brand/skully-app-icon.png",
+    icon: withBase("/favicon.png"),
+    apple: withBase("/brand/skully-app-icon.png"),
   },
   openGraph: {
     title,
