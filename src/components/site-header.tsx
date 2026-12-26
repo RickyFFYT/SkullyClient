@@ -1,0 +1,130 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { DISCORD_INVITE, NAV_LINKS } from "@/lib/site-data";
+
+export function SiteHeader() {
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const sectionHref = (hash: string) => (onHome ? hash : `/${hash}`);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="wrap flex h-16 items-center justify-between gap-4">
+        <a
+          href={onHome ? "#top" : "/"}
+          className="flex min-h-[44px] items-center gap-2.5 text-[var(--text)] no-underline"
+          aria-label={onHome ? "Skully, back to top" : "Skully, home"}
+        >
+          <img
+            src="/brand/skully-mark-light.png"
+            alt=""
+            width={30}
+            height={33}
+            className="h-[30px] w-auto"
+          />
+          <span className="font-display text-xl font-extrabold tracking-[-0.02em]">
+            Skully
+          </span>
+        </a>
+
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+          {NAV_LINKS.map((link) => (
+            <a key={link.href} href={sectionHref(link.href)} className="nav-link">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={DISCORD_INVITE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary hidden min-h-[40px] px-4 text-sm sm:inline-flex"
+          >
+            Join Discord
+          </a>
+          <button
+            ref={triggerRef}
+            type="button"
+            className="btn btn-ghost min-h-[44px] min-w-[44px] px-3.5 text-sm lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? "Close" : "Menu"}
+            <span aria-hidden="true" className="flex w-4 flex-col gap-1">
+              <span
+                className={`block h-0.5 bg-current transition-transform ${
+                  open ? "translate-y-[3px] rotate-45" : ""
+                }`}
+              />
+              <span
+                className={`block h-0.5 bg-current transition-transform ${
+                  open ? "-translate-y-[3px] -rotate-45" : ""
+                }`}
+              />
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="border-y border-[var(--line)] bg-[var(--bg-2)] lg:hidden"
+        >
+          <div className="wrap py-3">
+            <ul className="divide-y divide-[var(--line)]">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={sectionHref(link.href)}
+                    onClick={() => setOpen(false)}
+                    className="flex min-h-[52px] items-center font-display text-lg font-semibold text-[var(--text)] no-underline"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={DISCORD_INVITE}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="btn btn-primary mt-4 w-full"
+            >
+              Join the Discord
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
