@@ -5,7 +5,6 @@ export const NAV_LINKS = [
   { label: "Features", href: "#features" },
   { label: "Screenshots", href: "#screenshots" },
   { label: "Pricing", href: "#pricing" },
-  { label: "How to buy", href: "#how-to-buy" },
   { label: "FAQ", href: "#faq" },
 ] as const;
 
