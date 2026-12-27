@@ -27,9 +27,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://rickyffyt.github.io/SkullyClient";
 
-const title = "Malice | Free Fire PC Cheat: ESP, Aimbot, Lobby Skins";
+const title = "Malice | Free Fire PC Panel: ESP, Aim, Lobby Skins";
 const description =
-  "Malice is a Free Fire PC panel with ESP, aimbot, lobby skins, Guest Reset and Hide Emulator. Keys from $3.";
+  "Malice is a Free Fire PC panel with ESP, Aim, Lobby Skins, Dark Overlay, Streamer Mode and Speed. Keys from $3.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

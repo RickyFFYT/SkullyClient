@@ -4,14 +4,14 @@ Scope: Next.js App Router + Tailwind CSS v4 single-page customer site for Malice
 panel for BlueStacks N32 and MSI App Player 1. Static page, no backend UI. Separate from the root `DESIGN.md`
 (the C++ overlay panel).
 
-Mode: dark premium game-cheat landing page for players who already know what ESP and aimbot mean.
+Mode: dark premium game-cheat landing page for players who already know what ESP and aim assist mean.
 
 Design Read: obsidian and vermilion poster direction from concept-1-vermilion, with the HUD brackets, mono
 readouts and grid lines of concept-2-toxic and the clean card spacing of concept-3-ice.
 
 ## One-line reasons
 
-- Near-black canvas (`#07080a`): matches the in-match overlay and lets the crimson and the chrome skull carry
+- Near-black canvas (`#07080a`): matches the in-match overlay and lets the crimson and the star mark carry
   the page.
 - Vermilion accent (`#e11d2e`, bright text `#ff4a58`): direct match to the concept-1-vermilion mockup and the
   existing brand. Used on CTAs, HUD corners, checks, kickers and the 1 Month card.
@@ -24,8 +24,9 @@ readouts and grid lines of concept-2-toxic and the clean card spacing of concept
   glass readouts. Motion: slow star spin and float, orbiting rings, scan line, staggered copy rise, marquee band
   under the hero, scroll reveals, hover lifts and a scroll progress line. On phones it stacks copy first, star
   second.
-- Features: bento grid. ESP and Aimbot carry custom HUD line diagrams, three tools share equal cards, and Dark
-  Overlay is a full-width strip with an INSERT keycap.
+- Features: bento grid. ESP and Lobby Skins carry real screenshot crops on the right, Aim is a compact card,
+  Streamer Mode and Speed are compact cards, and Dark Overlay is a full-width strip with an INSERT keycap. No
+  card has an empty art area.
 - Screenshots: six real in-game captures in an asymmetric 12-column gallery with mono caption bars.
 - Pricing: three cards. 1 Month is the only highlighted card. No fake label. Three plans only: 1 Day, 1 Week, 1 Month.
 - How to buy: one crimson-edged Discord band with a license key card. No numbered steps, no step copy.
@@ -66,9 +67,9 @@ readouts and grid lines of concept-2-toxic and the clean card spacing of concept
 ## Sections
 
 1. Header: mark, wordmark, Features, Screenshots, Pricing, How to buy, FAQ, Join Discord, mobile menu.
-2. Hero: kicker, "See first. Hit first.", one-line sub, two CTAs, setup meta, skull HUD viewport.
-3. Features: ESP, Aimbot, Lobby Skins, Guest Reset, Hide Emulator, Dark Overlay. One short line each.
-4. Screenshots: six real captures (ESP skeleton, lobby skin, aimbot, boxes, spectate skeleton, range tracking).
+2. Hero: kicker, "See first. Hit first.", one-line sub, two CTAs, setup meta, star HUD viewport.
+3. Features: ESP, Aim, Lobby Skins, Streamer Mode, Speed, Dark Overlay. One short line each.
+4. Screenshots: six real captures (ESP skeleton, lobby skin, aim range, boxes, spectate skeleton, range tracking).
 5. Pricing: 1 Day $3, 1 Week $10, 1 Month $25. Buy buttons open the Discord invite. Every buy button has
    "By buying a key you accept the Terms of Use." under it.
 6. How to buy: Discord band with key card.
@@ -92,6 +93,10 @@ readouts and grid lines of concept-2-toxic and the clean card spacing of concept
 - Short, direct, positive lines: what the features do, nothing else. No numbered steps, no counters, no long
   explainer paragraphs, no downside copy on the landing page.
 - No em dashes, no alternate brand names, no extra plans, no weapon or bypass claims, no anti-cheat status claims.
+- Feature copy must match the panel: ESP (boxes, names, bones, snaplines, radar), Aim (native aim assist pulled to
+  the head, Aim Delay slider, one aim mode), Lobby Skins (any outfit and weapon skin, per-skin reset), Dark
+  Overlay (INSERT to open), Streamer Mode (overlay stays on screen and out of recordings), Speed (movement
+  only). Do not list removed features: Mouse aim, FOV or smoothing, Guest Reset, Hide Emulator.
 - Legal language lives only on `/terms`.
 - GitHub Pages build uses `NEXT_PUBLIC_BASE_PATH=/SkullyClient`; root-relative links and images go through
   `withBase()` from `src/lib/paths.ts`.

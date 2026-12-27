@@ -50,7 +50,7 @@ export const TIERS: Tier[] = [
   },
 ];
 
-export type FeatureIconName = "esp" | "aim" | "skins" | "guest" | "hide" | "overlay";
+export type FeatureIconName = "esp" | "aim" | "skins" | "overlay" | "streamer" | "speed";
 
 export interface FeatureItem {
   id: string;
@@ -58,46 +58,46 @@ export interface FeatureItem {
   line: string;
   tag: string;
   icon: FeatureIconName;
-  art?: "esp" | "aim";
+  shot?: string;
 }
 
 export const FEATURES: FeatureItem[] = [
   {
     id: "esp",
     title: "ESP",
-    line: "Boxes, names, bones and snaplines.",
-    tag: "Box · Name · Bone · Snap",
+    line: "Boxes, names, bones, snaplines and radar.",
+    tag: "Boxes · Names · Bones · Snaplines · Radar",
     icon: "esp",
-    art: "esp",
+    shot: "/images/esp-skeleton.jpg",
   },
   {
-    id: "aimbot",
-    title: "Aimbot",
-    line: "Aim Assist and Mouse aim.",
-    tag: "Aim Assist · Mouse Aim",
+    id: "aim",
+    title: "Aim",
+    line: "Native aim assist pulled to the head. Aim Delay slider.",
+    tag: "One Aim Mode · Aim Delay",
     icon: "aim",
-    art: "aim",
   },
   {
     id: "lobby-skins",
     title: "Lobby Skins",
-    line: "Any outfit and weapon skin in your lobby.",
-    tag: "Outfit · Weapon Skin",
+    line: "Any outfit and weapon skin. Per-skin reset.",
+    tag: "Outfit · Weapon Skin · Per-skin Reset",
     icon: "skins",
+    shot: "/images/lobby-skin.jpg",
   },
   {
-    id: "guest-reset",
-    title: "Guest Reset",
-    line: "Fresh guest, Veteran picked, no tutorial.",
-    tag: "Fresh Guest · Veteran",
-    icon: "guest",
+    id: "streamer-mode",
+    title: "Streamer Mode",
+    line: "Overlay stays on your screen. Stays out of recordings.",
+    tag: "On Screen · Out Of Recordings",
+    icon: "streamer",
   },
   {
-    id: "hide-emulator",
-    title: "Hide Emulator",
-    line: "Clears the emulator flag on your player.",
-    tag: "Clean Player Info",
-    icon: "hide",
+    id: "speed",
+    title: "Speed",
+    line: "Movement only.",
+    tag: "Movement",
+    icon: "speed",
   },
   {
     id: "dark-overlay",
@@ -141,9 +141,9 @@ export const SHOTS: Shot[] = [
     src: "/images/aim-assist.jpg",
     width: 1100,
     height: 632,
-    cap: "FOV · Target lock",
-    tag: "Aimbot",
-    alt: "Malice aimbot view in the training room with an FOV circle and target lock",
+    cap: "Training range",
+    tag: "Aim",
+    alt: "Malice aim assist view in the training room",
     span: "lg:col-span-5",
   },
   {
@@ -183,7 +183,8 @@ export interface FaqItem {
 export const FAQS: FaqItem[] = [
   {
     question: "What is Malice?",
-    answer: "A PC panel for Free Fire with ESP, aimbot, lobby skins and more.",
+    answer:
+      "A PC panel for Free Fire with ESP, Aim, Lobby Skins, Dark Overlay, Streamer Mode and Speed.",
   },
   {
     question: "What do I get with every plan?",
@@ -199,15 +200,20 @@ export const FAQS: FaqItem[] = [
   },
   {
     question: "What does the ESP show?",
-    answer: "Boxes, player names, bones and snaplines on enemies.",
+    answer: "Boxes, names, bones, snaplines and radar.",
   },
   {
-    question: "Which aim modes are included?",
-    answer: "Aim Assist and Mouse aim, with adjustable FOV and smoothing.",
+    question: "How does Aim work?",
+    answer:
+      "One aim mode. Native aim assist pulled to the head, with an Aim Delay slider.",
   },
   {
     question: "How do I open the menu?",
     answer: "Press INSERT in game to open or hide the panel.",
+  },
+  {
+    question: "What does Streamer Mode do?",
+    answer: "The overlay stays on your screen and stays out of recordings.",
   },
   {
     question: "Where do I get my key and download?",

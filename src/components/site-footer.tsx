@@ -32,7 +32,7 @@ export function SiteFooter() {
               </span>
             </a>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--muted)]">
-              ESP. Aimbot. Lobby skins. One panel.
+              ESP. Aim. Lobby skins. One panel.
             </p>
             <a
               href={DISCORD_INVITE}

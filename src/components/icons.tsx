@@ -72,25 +72,27 @@ export function FeatureIcon({
           <path d="M9 4 4 6.6l1.5 3.9L8 9.4V20h8V9.4l2.5 1.1L20 6.6 15 4a3 3 0 0 1-6 0Z" />
         </svg>
       );
-    case "guest":
-      return (
-        <svg {...common}>
-          <path d="M4.2 12a7.8 7.8 0 0 1 13.3-5.5M19.8 12a7.8 7.8 0 0 1-13.3 5.5" />
-          <path d="M17.6 3.2v3.6h-3.6M6.4 20.8v-3.6h3.6" />
-        </svg>
-      );
-    case "hide":
-      return (
-        <svg {...common}>
-          <rect x="3" y="4" width="18" height="12" rx="1.5" />
-          <path d="M8 20h8M12 16v4M4 3l16 15" />
-        </svg>
-      );
     case "overlay":
       return (
         <svg {...common}>
           <path d="M12 3l9 5-9 5-9-5 9-5Z" />
           <path d="M3 12.4l9 5 9-5M3 16.2l9 5 9-5" />
+        </svg>
+      );
+    case "streamer":
+      return (
+        <svg {...common}>
+          <rect x="3" y="7" width="11.5" height="10" rx="1.5" />
+          <path d="m14.5 10.6 4.5-2.4v7.6l-4.5-2.4" />
+          <path d="M3 3l18 18" />
+        </svg>
+      );
+    case "speed":
+      return (
+        <svg {...common}>
+          <path d="M4.5 17a8 8 0 1 1 15 0" />
+          <path d="M12 14l4.2-4.2" />
+          <circle cx="12" cy="14" r="1.4" fill="currentColor" stroke="none" />
         </svg>
       );
   }
@@ -107,58 +109,3 @@ export function MarkGlyph({ className = "h-3 w-3" }: { className?: string }) {
   );
 }
 
-export function EspDiagram({ className = "h-auto w-full" }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 180 150" fill="none" className={className}>
-      <path
-        d="M0 30h180M0 74h180M0 118h180M45 0v150M135 0v150"
-        stroke="rgba(244,241,234,0.06)"
-        strokeWidth="1"
-      />
-      <path
-        d="M7 143 54 88"
-        stroke="#ff4a58"
-        strokeOpacity="0.7"
-        strokeWidth="1.2"
-        strokeDasharray="4 3"
-      />
-      <rect x="47" y="34" width="3" height="104" fill="rgba(244,241,234,0.14)" />
-      <rect x="47" y="48" width="3" height="90" fill="#ff4a58" />
-      <rect x="63" y="9" width="52" height="6" rx="1" fill="#ff4a58" fillOpacity="0.9" />
-      <rect x="119" y="9" width="16" height="6" rx="1" fill="rgba(244,241,234,0.28)" />
-      <path
-        d="M58 38V26h14M114 26h14v12M128 124v14h-14M72 138H58v-14"
-        stroke="#ff4a58"
-        strokeWidth="1.7"
-      />
-      <circle cx="93" cy="43" r="8" stroke="#f4f1ea" strokeWidth="1.6" />
-      <path
-        d="M93 51v41M93 58 74 68M93 58l19 10M74 68l-7 19M112 68l7 19M93 92l-11 20M93 92l11 20M82 112l-4 23M104 112l4 23"
-        stroke="#f4f1ea"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <circle cx="93" cy="43" r="13" stroke="#ff4a58" strokeOpacity="0.5" strokeWidth="1" strokeDasharray="2 3" />
-    </svg>
-  );
-}
-
-export function AimDiagram({ className = "h-auto w-full" }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 180 150" fill="none" className={className}>
-      <circle cx="90" cy="78" r="54" stroke="#ff4a58" strokeOpacity="0.65" strokeWidth="1.4" />
-      <circle cx="90" cy="78" r="17" stroke="rgba(244,241,234,0.28)" strokeWidth="1" />
-      <path
-        d="M90 12v20M90 124v14M24 78h20M136 78h20"
-        stroke="rgba(244,241,234,0.72)"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-      <path d="M90 78 116 56" stroke="#ff4a58" strokeWidth="1.4" strokeDasharray="4 3" />
-      <circle cx="116" cy="56" r="8" stroke="#f4f1ea" strokeWidth="1.5" />
-      <circle cx="116" cy="56" r="2.4" fill="#ff4a58" />
-      <path d="M110 50l-5-5M122 50l5-5M110 62l-5 5M122 62l5 5" stroke="rgba(244,241,234,0.55)" strokeWidth="1.2" strokeLinecap="round" />
-      <circle cx="90" cy="78" r="2.6" fill="#ff4a58" />
-    </svg>
-  );
-}

@@ -2,10 +2,8 @@ import { MotionBoot } from "@/components/motion-boot";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
-  AimDiagram,
   CheckIcon,
   DiscordIcon,
-  EspDiagram,
   FeatureIcon,
   MarkGlyph,
 } from "@/components/icons";
@@ -56,7 +54,7 @@ export function LandingPage() {
                   <span className="hero-title-accent">Hit first.</span>
                 </h1>
                 <p className="hero-sub mt-6">
-                  ESP. Aimbot. Lobby skins.{" "}
+                  ESP. Aim. Lobby skins.{" "}
                   <span className="text-[var(--text)]">One panel.</span>
                 </p>
                 <div className="hero-cta mt-8">
@@ -117,15 +115,15 @@ export function LandingPage() {
                 <div className="hud-float hud-float-l" aria-hidden="true">
                   <FeatureIcon name="aim" className="h-4 w-4 text-[var(--accent-bright)]" />
                   <span>
-                    <b>Aim Assist</b>
-                    <i>Mouse aim</i>
+                    <b>Aim</b>
+                    <i>Aim Delay</i>
                   </span>
                 </div>
                 <div className="hud-float hud-float-r" aria-hidden="true">
                   <FeatureIcon name="esp" className="h-4 w-4 text-[var(--accent-bright)]" />
                   <span>
                     <b>ESP</b>
-                    <i>Box · Bone · Name</i>
+                    <i>Box · Bone · Radar</i>
                   </span>
                 </div>
               </figure>
@@ -139,11 +137,11 @@ export function LandingPage() {
               <div className="marquee-group" key={group}>
                 {[
                   "ESP",
-                  "Aimbot",
+                  "Aim",
                   "Lobby Skins",
-                  "Guest Reset",
-                  "Hide Emulator",
                   "Dark Overlay",
+                  "Streamer Mode",
+                  "Speed",
                 ].map((item) => (
                   <span className="marquee-item" key={`${group}-${item}`}>
                     <MarkGlyph />
@@ -171,17 +169,21 @@ export function LandingPage() {
             <div className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-12">
               {FEATURES.map((feature, index) => {
                 const placement =
-                  feature.art === "esp"
+                  feature.id === "esp"
                     ? "md:col-span-2 lg:col-span-7"
-                    : feature.art === "aim"
+                    : feature.id === "aim"
                       ? "lg:col-span-5"
-                      : feature.id === "dark-overlay"
-                        ? "md:col-span-2 lg:col-span-12 feature-wide"
-                        : "lg:col-span-4";
+                      : feature.id === "lobby-skins"
+                        ? "lg:col-span-5"
+                        : feature.id === "streamer-mode"
+                          ? "lg:col-span-3"
+                          : feature.id === "speed"
+                            ? "lg:col-span-4"
+                            : "md:col-span-2 lg:col-span-12 feature-wide";
                 return (
                   <article
                     key={feature.id}
-                    className={`feature-card ${feature.art ? "feature-has-art" : ""} ${placement}`}
+                    className={`feature-card ${feature.shot ? "feature-has-shot" : ""} ${placement}`}
                     data-reveal
                     data-delay={index % 3 === 0 ? undefined : String(index % 3)}
                   >
@@ -194,14 +196,14 @@ export function LandingPage() {
                       <p className="feature-tag">{feature.tag}</p>
                     </div>
 
-                    {feature.art === "esp" && (
-                      <div className="feature-art" aria-hidden="true">
-                        <EspDiagram />
-                      </div>
-                    )}
-                    {feature.art === "aim" && (
-                      <div className="feature-art" aria-hidden="true">
-                        <AimDiagram />
+                    {feature.shot && (
+                      <div className="feature-shot" aria-hidden="true">
+                        <img
+                          src={withBase(feature.shot)}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
                       </div>
                     )}
                     {feature.icon === "overlay" && (
@@ -227,7 +229,7 @@ export function LandingPage() {
                   Live from <span className="accent block">the match.</span>
                 </h2>
               </div>
-              <p className="sec-note hidden sm:block">Real captures · Live build</p>
+              <p className="sec-note hidden sm:block">Real captures · In game</p>
             </div>
 
             <div className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-12">
