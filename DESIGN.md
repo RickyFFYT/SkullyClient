@@ -1,6 +1,6 @@
-# Skully Website Design Direction
+# Malice Website Design Direction
 
-Scope: `website/` Next.js App Router + Tailwind CSS v4 single-page customer site for Skully, a Free Fire PC
+Scope: Next.js App Router + Tailwind CSS v4 single-page customer site for Malice, a Free Fire PC
 panel for BlueStacks N32 and MSI App Player 1. Static page, no backend UI. Separate from the root `DESIGN.md`
 (the C++ overlay panel).
 
@@ -14,21 +14,23 @@ readouts and grid lines of concept-2-toxic and the clean card spacing of concept
 - Near-black canvas (`#07080a`): matches the in-match overlay and lets the crimson and the chrome skull carry
   the page.
 - Vermilion accent (`#e11d2e`, bright text `#ff4a58`): direct match to the concept-1-vermilion mockup and the
-  existing Skully brand. Used on CTAs, HUD corners, checks, kickers and the 1 Month card.
+  existing brand. Used on CTAs, HUD corners, checks, kickers and the 1 Month card.
 - Warm ivory text (`#f4f1ea`): crisp on obsidian without pure-white glare.
 - Syne display: heavy uppercase headlines with tight tracking, close to the poster weight of the mockup.
 - Plus Jakarta Sans body: short readable feature lines, pricing details and FAQ answers.
 - IBM Plex Mono: kickers, HUD chips, captions, tags and key format.
-- Hero: split layout with a two-line headline on the left and a big generated obsidian skull with crimson rim
-  light on the right, inside a HUD viewport with corner brackets, scan line, chips and two floating glass
-  readouts. On phones it stacks copy first, skull second.
+- Hero: split layout with a two-line headline on the left and the Malice 8-point star mark on the right, inside
+  a HUD viewport with corner brackets, rotating orbit rings, scan line, chips, a ghost wordmark and two floating
+  glass readouts. Motion: slow star spin and float, orbiting rings, scan line, staggered copy rise, marquee band
+  under the hero, scroll reveals, hover lifts and a scroll progress line. On phones it stacks copy first, star
+  second.
 - Features: bento grid. ESP and Aimbot carry custom HUD line diagrams, three tools share equal cards, and Dark
   Overlay is a full-width strip with an INSERT keycap.
 - Screenshots: six real in-game captures in an asymmetric 12-column gallery with mono caption bars.
 - Pricing: three cards. 1 Month is the only highlighted card. No fake label. Three plans only: 1 Day, 1 Week, 1 Month.
 - How to buy: one crimson-edged Discord band with a license key card. No numbered steps, no step copy.
 - FAQ: native `details` accordions, one-line answers.
-- Footer: brand, Explore links, Skully links (Terms of Use, Discord, back to top), copyright line.
+- Footer: brand, Explore links, Malice links (Terms of Use, Discord, back to top), copyright line.
 - Terms page (`/terms`): unchanged legal copy, same header and footer.
 
 ## Palette
@@ -76,14 +78,17 @@ readouts and grid lines of concept-2-toxic and the clean card spacing of concept
 
 ## Assets
 
-- Brand: `public/brand/skully-mark-light.png`, `public/brand/skully-app-icon.png`, `public/favicon.png`.
-- Hero art: `public/images/hero-skull.jpg` (generated obsidian skull, crimson rim light, 1024x1024).
+- Brand source set: `brand/malice/` (hero with nodes, solid, mono light, mono dark, site SVG, favicon 256,
+  panel SVG and 128 PNG, contact sheet).
+- Site copies: `public/brand/malice-mark.svg` (hero stage), `public/brand/malice-mark-solid.svg` (header and
+  footer), `public/brand/malice-app-icon.png`, `public/brand/malice-og.png`, `public/favicon.png`.
+- Mark rules: exact 8-point vector star polygon, sharp geometric, no glow, no gradients, no extra effects.
 - Real captures: `public/images/esp-skeleton.jpg`, `esp-boxes.jpg`, `esp-closeup.jpg`,
   `esp-skeleton-spectate.jpg`, `aim-assist.jpg`, `lobby-skin.jpg`.
 
 ## Copy rules
 
-- Product name is always Skully.
+- Product name is always Malice.
 - Short, direct, positive lines: what the features do, nothing else. No numbered steps, no counters, no long
   explainer paragraphs, no downside copy on the landing page.
 - No em dashes, no alternate brand names, no extra plans, no weapon or bypass claims, no anti-cheat status claims.

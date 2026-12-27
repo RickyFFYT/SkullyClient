@@ -38,18 +38,18 @@ export function SiteHeader() {
       <div className="wrap flex h-16 items-center justify-between gap-4 lg:h-[72px]">
         <a
           href={onHome ? "#top" : withBase("/")}
-          className="flex min-h-[44px] shrink-0 items-center gap-2.5 text-[var(--text)] no-underline"
-          aria-label={onHome ? "Skully, back to top" : "Skully, home"}
+          className="brand-link flex min-h-[44px] shrink-0 items-center gap-2.5 text-[var(--text)] no-underline"
+          aria-label={onHome ? "Malice, back to top" : "Malice, home"}
         >
           <img
-            src={withBase("/brand/skully-mark-light.png")}
+            src={withBase("/brand/malice-mark-solid.svg")}
             alt=""
             width={30}
-            height={33}
-            className="h-[30px] w-auto"
+            height={30}
+            className="brand-mark h-[30px] w-[30px]"
           />
-          <span className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.035em]">
-            Skully
+          <span className="font-display text-[1.45rem] font-extrabold uppercase leading-none tracking-[-0.02em]">
+            Malice
           </span>
         </a>
 

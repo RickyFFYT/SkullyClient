@@ -1,8 +1,8 @@
-# Skully Website and License Backend
+# Malice Website and License Backend
 
-Static Next.js (App Router) + Tailwind CSS v4 landing page for Skully, plus the Convex license key backend the panel validates against.
+Static Next.js (App Router) + Tailwind CSS v4 landing page for Malice, plus the Convex license key backend the panel validates against.
 
-Design direction lives in `website/DESIGN.md`. Marketing name is always Skully.
+Design direction lives in `DESIGN.md`. Marketing name is always Malice. Brand assets live in `brand/malice/`.
 
 ## Landing page
 
@@ -13,7 +13,21 @@ npm run dev      # local preview
 npm run build    # static production build
 ```
 
-The page is fully static. No environment variable is needed to build or host it. Prices: 1 Day $3, 1 Week $10, 1 Month $25. Buy buttons point to the Skully Discord invite. `/terms` serves the Terms of Use page, linked in the footer and under the buy buttons.
+The page is fully static. No environment variable is needed to build or host it. Prices: 1 Day $3, 1 Week $10, 1 Month $25.
+
+## Brand assets
+
+`brand/malice/` holds the Malice mark set built from the 8-point vector star polygon:
+
+- `malice-hero.svg`: hero mark with node handles.
+- `malice-solid.svg`: solid mark without nodes for small sizes.
+- `malice-mono-light.svg`, `malice-mono-dark.svg`: one-color marks for dark and light backgrounds.
+- `malice-mark.svg`: site SVG (with node handles, light ink).
+- `malice-favicon-256.png`: 256x256 favicon.
+- `malice-panel.svg`, `malice-panel-128.png`: in-panel mark for the cheat panel.
+- `contact-sheet.png`: contact sheet of all versions.
+
+Site copies live in `public/brand/` and `public/favicon.png`. Buy buttons point to the Malice Discord invite. `/terms` serves the Terms of Use page, linked in the footer and under the buy buttons.
 
 ## Convex license backend
 
@@ -30,7 +44,7 @@ Files:
 - `convex/http.ts`: HTTP routes.
 - `scripts/skully-keys.mjs`: local admin helper.
 
-Tiers and durations: `day` 1 day, `week` 7 days, `month` 30 days. There is no lifetime tier. Keys use the format `SKLY-XXXXX-XXXXX-XXXXX` and are generated with `crypto.getRandomValues`.
+Tiers and durations: `day` 1 day, `week` 7 days, `month` 30 days. There is no lifetime tier. Keys use the format `SKLY-XXXXX-XXXXX-XXXXX` and are generated with `crypto.getRandomValues`. The `SKLY-` prefix is unchanged by the Malice rename.
 
 ### HTTP routes
 

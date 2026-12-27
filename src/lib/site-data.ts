@@ -19,7 +19,7 @@ export interface Tier {
 }
 
 const BASE_INCLUDES = [
-  "Every Skully feature",
+  "Every Malice feature",
   "Key delivered in Discord",
   "Binds to 1 PC",
   "Support in Discord",
@@ -125,7 +125,7 @@ export const SHOTS: Shot[] = [
     height: 693,
     cap: "Box · Name · Skeleton",
     tag: "ESP",
-    alt: "Skully ESP showing a corner box, player name, health bar and skeleton on a Free Fire enemy",
+    alt: "Malice ESP showing a corner box, player name, health bar and skeleton on a Free Fire enemy",
     span: "lg:col-span-7",
   },
   {
@@ -134,7 +134,7 @@ export const SHOTS: Shot[] = [
     height: 604,
     cap: "Golden outfit",
     tag: "Lobby",
-    alt: "Free Fire lobby character wearing a golden outfit applied by the Skully lobby skin changer",
+    alt: "Free Fire lobby character wearing a golden outfit applied by the Malice lobby skin changer",
     span: "lg:col-span-5",
   },
   {
@@ -143,7 +143,7 @@ export const SHOTS: Shot[] = [
     height: 632,
     cap: "FOV · Target lock",
     tag: "Aimbot",
-    alt: "Skully aimbot view in the training room with an FOV circle and target lock",
+    alt: "Malice aimbot view in the training room with an FOV circle and target lock",
     span: "lg:col-span-5",
   },
   {
@@ -152,7 +152,7 @@ export const SHOTS: Shot[] = [
     height: 576,
     cap: "Boxes · Health bar",
     tag: "ESP",
-    alt: "Close range Skully ESP with corner boxes, health bar and skeleton on an enemy",
+    alt: "Close range Malice ESP with corner boxes, health bar and skeleton on an enemy",
     span: "lg:col-span-7",
   },
   {
@@ -161,7 +161,7 @@ export const SHOTS: Shot[] = [
     height: 602,
     cap: "Skeleton tracking",
     tag: "ESP",
-    alt: "Skully skeleton ESP and name tag on an enemy while spectating in Free Fire",
+    alt: "Malice skeleton ESP and name tag on an enemy while spectating in Free Fire",
     span: "lg:col-span-6",
   },
   {
@@ -170,7 +170,7 @@ export const SHOTS: Shot[] = [
     height: 576,
     cap: "Long range tracking",
     tag: "ESP",
-    alt: "Skully ESP tracking an enemy across the map with skeleton lines and a name tag",
+    alt: "Malice ESP tracking an enemy across the map with skeleton lines and a name tag",
     span: "lg:col-span-6",
   },
 ];
@@ -182,19 +182,19 @@ export interface FaqItem {
 
 export const FAQS: FaqItem[] = [
   {
-    question: "What is Skully?",
+    question: "What is Malice?",
     answer: "A PC panel for Free Fire with ESP, aimbot, lobby skins and more.",
   },
   {
     question: "What do I get with every plan?",
-    answer: "Every Skully feature, a key delivered in Discord, and ticket support.",
+    answer: "Every Malice feature, a key delivered in Discord, and ticket support.",
   },
   {
     question: "How do I buy a key?",
-    answer: "Join the Skully Discord, open a ticket, and pick 1 Day, 1 Week or 1 Month.",
+    answer: "Join the Malice Discord, open a ticket, and pick 1 Day, 1 Week or 1 Month.",
   },
   {
-    question: "Which emulators work with Skully?",
+    question: "Which emulators work with Malice?",
     answer: "BlueStacks N32 and MSI App Player 1 on Windows 10 or 11.",
   },
   {

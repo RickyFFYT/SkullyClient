@@ -7,6 +7,7 @@ import {
   DiscordIcon,
   EspDiagram,
   FeatureIcon,
+  MarkGlyph,
 } from "@/components/icons";
 import { withBase } from "@/lib/paths";
 import {
@@ -36,6 +37,7 @@ function TermsNote({ className = "" }: { className?: string }) {
 export function LandingPage() {
   return (
     <div id="top" className="relative min-h-dvh overflow-x-clip bg-[var(--bg)] text-[var(--text)]">
+      <div className="scroll-progress" aria-hidden="true" />
       <MotionBoot />
       <SiteHeader />
 
@@ -59,7 +61,7 @@ export function LandingPage() {
                 </p>
                 <div className="hero-cta mt-8">
                   <a href="#pricing" className="btn btn-primary btn-lg w-full sm:w-auto">
-                    Get Skully · From $3
+                    Get Malice · From $3
                   </a>
                   <a
                     href={DISCORD_INVITE}
@@ -85,19 +87,29 @@ export function LandingPage() {
                   <span className="hud-corner bl" aria-hidden="true" />
                   <span className="hud-corner br" aria-hidden="true" />
                   <div className="hud-grid" aria-hidden="true" />
-                  <img
-                    src={withBase("/images/hero-skull.jpg")}
-                    width={1024}
-                    height={1024}
-                    alt="Skully obsidian skull with crimson rim light"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="hero-skull"
-                  />
+                  <div className="hero-rings" aria-hidden="true">
+                    <span className="hero-orbit o1" />
+                    <span className="hero-orbit o2" />
+                    <span className="hero-orbit o3" />
+                  </div>
+                  <span className="hero-ghost" aria-hidden="true">
+                    Malice
+                  </span>
+                  <div className="hero-star-wrap">
+                    <img
+                      src={withBase("/brand/malice-mark.svg")}
+                      width={220}
+                      height={220}
+                      alt="Malice eight-point star mark"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="hero-star"
+                    />
+                  </div>
                   <div className="hud-scan" aria-hidden="true" />
                   <span className="hud-chip hud-chip-tl">
                     <span className="hud-dot" aria-hidden="true" />
-                    Skully // ESP
+                    Malice // ESP
                   </span>
                   <span className="hud-chip hud-chip-tr">Menu · Insert</span>
                   <span className="hud-chip hud-chip-bl">ESP · Aim · Skins</span>
@@ -120,6 +132,28 @@ export function LandingPage() {
             </div>
           </div>
         </section>
+
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map((group) => (
+              <div className="marquee-group" key={group}>
+                {[
+                  "ESP",
+                  "Aimbot",
+                  "Lobby Skins",
+                  "Guest Reset",
+                  "Hide Emulator",
+                  "Dark Overlay",
+                ].map((item) => (
+                  <span className="marquee-item" key={`${group}-${item}`}>
+                    <MarkGlyph />
+                    {item}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* Features */}
         <section id="features" className="section">
@@ -315,7 +349,7 @@ export function LandingPage() {
                       <span className="hud-dot" />
                       License key
                     </span>
-                    <span className="key-card-brand">Skully</span>
+                    <span className="key-card-brand">Malice</span>
                   </div>
                   <p className="key-string">SKLY-XXXXX-XXXXX-XXXXX</p>
                   <div className="key-card-bottom">

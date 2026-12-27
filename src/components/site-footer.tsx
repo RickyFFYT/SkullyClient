@@ -17,18 +17,18 @@ export function SiteFooter() {
           <div>
             <a
               href={onHome ? "#top" : withBase("/")}
-              className="flex min-h-[44px] w-fit items-center gap-2.5 text-[var(--text)] no-underline"
-              aria-label={onHome ? "Skully, back to top" : "Skully, home"}
+              className="brand-link flex min-h-[44px] w-fit items-center gap-2.5 text-[var(--text)] no-underline"
+              aria-label={onHome ? "Malice, back to top" : "Malice, home"}
             >
               <img
-                src={withBase("/brand/skully-mark-light.png")}
+                src={withBase("/brand/malice-mark-solid.svg")}
                 alt=""
                 width={28}
-                height={31}
-                className="h-7 w-auto"
+                height={28}
+                className="brand-mark h-7 w-7"
               />
-              <span className="font-display text-xl font-extrabold tracking-[-0.03em]">
-                Skully
+              <span className="font-display text-xl font-extrabold uppercase tracking-[-0.02em]">
+                Malice
               </span>
             </a>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-[var(--muted)]">
@@ -59,7 +59,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <p className="footer-heading">Skully</p>
+            <p className="footer-heading">Malice</p>
             <ul>
               <li>
                 <a href={withBase(TERMS_PATH)} className="footer-link">
@@ -86,7 +86,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-[var(--line)] pt-5 text-xs text-[var(--dim)] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Skully</p>
+          <p>© 2026 Malice</p>
           <p className="font-data text-[0.64rem] uppercase tracking-[0.14em]">
             Free Fire · PC panel
           </p>

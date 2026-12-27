@@ -27,9 +27,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://rickyffyt.github.io/SkullyClient";
 
-const title = "Skully | Free Fire PC Cheat: ESP, Aimbot, Lobby Skins";
+const title = "Malice | Free Fire PC Cheat: ESP, Aimbot, Lobby Skins";
 const description =
-  "Skully is a Free Fire PC panel with ESP, aimbot, lobby skins, Guest Reset and Hide Emulator. Keys from $3.";
+  "Malice is a Free Fire PC panel with ESP, aimbot, lobby skins, Guest Reset and Hide Emulator. Keys from $3.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,13 +37,13 @@ export const metadata: Metadata = {
   description,
   icons: {
     icon: withBase("/favicon.png"),
-    apple: withBase("/brand/skully-app-icon.png"),
+    apple: withBase("/brand/malice-app-icon.png"),
   },
   openGraph: {
     title,
     description,
     type: "website",
-    images: ["/images/hero-skull.jpg"],
+    images: ["/brand/malice-og.png"],
   },
 };
 

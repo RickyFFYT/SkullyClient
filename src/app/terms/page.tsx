@@ -5,9 +5,9 @@ import { withBase } from "@/lib/paths";
 import { DISCORD_INVITE } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Terms of Use | Skully",
+  title: "Terms of Use | Malice",
   description:
-    "Terms of Use for Skully: as-is software, use at your own risk, account bans are your own responsibility, no refunds for bans or game updates, one PC per key, and age rules.",
+    "Terms of Use for Malice: as-is software, use at your own risk, account bans are your own responsibility, no refunds for bans or game updates, one PC per key, and age rules.",
 };
 
 export default function TermsPage() {
@@ -23,22 +23,22 @@ export default function TermsPage() {
               Terms of Use
             </h1>
             <p className="mt-4 font-data text-xs uppercase tracking-[0.08em] text-[var(--dim)]">
-              Last updated: December 26, 2026
+              Last updated: December 27, 2026
             </p>
 
             <div className="legal mt-10">
               <p>
                 These Terms of Use (&quot;Terms&quot;) are an agreement between
-                you and Skully (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;).
-                They cover the Skully software, license keys, and this website.
-                By buying a key or using Skully, you accept these Terms. If you
-                do not agree, do not buy or use Skully.
+                you and Malice (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;).
+                They cover the Malice software, license keys, and this website.
+                By buying a key or using Malice, you accept these Terms. If you
+                do not agree, do not buy or use Malice.
               </p>
 
-              <h2>1. What Skully is</h2>
+              <h2>1. What Malice is</h2>
               <p>
-                Skully is a third-party software panel for Free Fire running on
-                BlueStacks N32 or MSI App Player 1 on Windows. Skully is not
+                Malice is a third-party software panel for Free Fire running on
+                BlueStacks N32 or MSI App Player 1 on Windows. Malice is not
                 affiliated with, endorsed by, or sponsored by Garena, Free Fire,
                 BlueStacks, MSI, or Microsoft. All product names and trademarks
                 belong to their owners.
@@ -50,21 +50,21 @@ export default function TermsPage() {
                 promises or warranties of any kind, express or implied,
                 including warranties of merchantability, fitness for a
                 particular purpose, and non-infringement. We do not guarantee
-                that Skully will work on your PC, that any feature will work as
+                that Malice will work on your PC, that any feature will work as
                 described, or that it will keep working after a Free Fire,
-                emulator, or Windows update. We do not promise that Skully is
-                undetected or that it will stay undetected. Use Skully only if
+                emulator, or Windows update. We do not promise that Malice is
+                undetected or that it will stay undetected. Use Malice only if
                 you accept these risks.
               </p>
 
               <h2>3. Use at your own risk and account bans</h2>
               <p>
-                You use Skully at your own risk. Third-party software like
-                Skully breaks the Free Fire Terms of Service. Your account may
+                You use Malice at your own risk. Third-party software like
+                Malice breaks the Free Fire Terms of Service. Your account may
                 be flagged, restricted, suspended, or banned, and you may lose
                 access to your account, purchases, items, or progress. Any ban,
                 flag, suspension, account loss, or other loss that comes from
-                buying or using Skully is your own responsibility. To the
+                buying or using Malice is your own responsibility. To the
                 fullest extent allowed by law, we are not liable for it.
               </p>
 
@@ -73,7 +73,7 @@ export default function TermsPage() {
                 All sales are final. We do not give refunds because your
                 account was banned, flagged, or suspended, because you changed
                 your mind, or because a Free Fire, emulator, or Windows update
-                broke or changed a feature. If you are not sure whether Skully
+                broke or changed a feature. If you are not sure whether Malice
                 is right for you, ask in the Discord before you buy.
               </p>
 
@@ -88,16 +88,16 @@ export default function TermsPage() {
 
               <h2>6. Age</h2>
               <p>
-                You must be 18 or older to buy or use Skully. If you are under
-                18, you may use Skully only with the permission and involvement
+                You must be 18 or older to buy or use Malice. If you are under
+                18, you may use Malice only with the permission and involvement
                 of a parent or legal guardian.
               </p>
 
               <h2>7. Changes and discontinuation</h2>
               <p>
-                We may change, update, limit, or stop Skully, any feature, the
+                We may change, update, limit, or stop Malice, any feature, the
                 license server, or these Terms at any time, without notice. We
-                do not promise that Skully or any feature will stay available.
+                do not promise that Malice or any feature will stay available.
                 When we update these Terms, the new version applies from the
                 date it is posted on this page.
               </p>
@@ -105,7 +105,7 @@ export default function TermsPage() {
               <h2>8. Limitation of liability</h2>
               <p>
                 To the fullest extent permitted by law, our total liability for
-                any claim related to Skully is limited to the amount you paid
+                any claim related to Malice is limited to the amount you paid
                 for your license key. We are not liable for indirect,
                 incidental, special, or consequential damages, including lost
                 accounts, lost items, lost time, or lost data.
@@ -114,7 +114,7 @@ export default function TermsPage() {
               <h2>9. Contact</h2>
               <p>
                 Questions about these Terms or your key? Open a ticket in the
-                Skully Discord.
+                Malice Discord.
               </p>
             </div>
 
